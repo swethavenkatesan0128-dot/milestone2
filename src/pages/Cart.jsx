@@ -1,0 +1,9 @@
+
+import * as React from "react";
+import { Link } from "react-router-dom";
+import { useCart } from "../context/CartContext";
+export default function Cart() {
+ const {cart,changeQty,remove,total}=useCart();
+ if(!cart.length)return <main className="empty-cart"><div className="empty-icon">♡</div><p className="eyebrow">YOUR BAG, YOUR CALL</p><h1>It's feeling a little light.</h1><p>Your cart is waiting for something lovely.</p><Link className="hero-button" to="/">Continue shopping →</Link></main>;
+ return <main className="cart-page"><p className="eyebrow">READY WHEN YOU ARE</p><h1>Your shopping bag</h1><div className="cart-layout"><section className="cart-items">{cart.map(item=><article className="cart-item" key={item.id}><Link to={`/product/${item.id}`} className="cart-thumb"><img src={item.image} alt={item.title}/></Link><div className="cart-item-info"><p className="category">{item.category}</p><Link to={`/product/${item.id}`} className="product-title">{item.title}</Link><strong>${item.price.toFixed(2)}</strong><div className="qty"><button aria-label="Decrease quantity" onClick={()=>changeQty(item.id,-1)}>−</button><span>{item.quantity}</span><button aria-label="Increase quantity" onClick={()=>changeQty(item.id,1)}>+</button><button className="remove" onClick={()=>remove(item.id)}>Remove</button></div></div><strong className="line-total">${(item.price*item.quantity).toFixed(2)}</strong></article>)}</section><aside className="summary"><h2>Order summary</h2><div><span>Items ({cart.reduce((n,i)=>n+i.quantity,0)})</span><span>${total.toFixed(2)}</span></div><div><span>Shipping</span><span className="free">Complimentary</span></div><hr/><div className="grand-total"><span>Total</span><strong>${total.toFixed(2)}</strong></div><button className="primary-btn" onClick={()=>alert("Demo storefront: checkout is not connected.")}>Continue to checkout</button><p>Checkout is a demo feature.</p><Link to="/">← Continue shopping</Link></aside></div></main>;
+}
